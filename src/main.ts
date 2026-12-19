@@ -14,6 +14,7 @@ const file = checkpoint(() => localStorage)
 if (!navigator.locks) file.unavailable()
 let station = file.station
 let warning = 0, saving = false
+let focusLosses = 0
 let running = false, pending = 0
 let last = 0, elapsed = 0, flashUntil = 0
 
@@ -170,9 +171,11 @@ get('launch').onclick = () => station.paid.length ? visit() : restart()
 for (const action of ['buy', 'cash', 'advance', 'next'] as const) {
   get(action).onclick = async () => {
     if (saving) return
+    const lossesBeforeSave = focusLosses
     const previousNotice = file.notice
     await commit(change(station, action))
-    if ((action === 'advance' || action === 'next') && file.notice === previousNotice) restart()
+    const launchRequested = action === 'advance' || action === 'next'
+    if (launchRequested && focusLosses === lossesBeforeSave && file.notice === previousNotice) restart()
     else {
       visit()
       get(station.closed ? 'next' : 'reset').focus()
@@ -197,8 +200,14 @@ get('help').onclick = () => pause(true)
 get('resume').onclick = resume
 get('reset').onclick = restart
 dialog.oncancel = event => event.preventDefault()
-window.addEventListener('blur', () => pause())
-document.addEventListener('visibilitychange', () => { if (document.hidden) pause() })
+// A station save can outlast a switch away and back while flight is already stopped.
+function loseFocus() {
+  focusLosses++
+  pause()
+}
+
+window.addEventListener('blur', loseFocus)
+document.addEventListener('visibilitychange', () => { if (document.hidden) loseFocus() })
 window.addEventListener('resize', resize)
 window.addEventListener('keyup', event => keys.delete(event.code))
 window.addEventListener('keydown', event => {
