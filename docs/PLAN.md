@@ -6,7 +6,7 @@
 
 One more piece of wreckage could pay for a new engine. It could also swing wide on the final turn and smash the cargo you already saved. Your tow line doubles as a weapon.
 
-Start with **first tow**. Thrust, turn, latch one fragment, feel its inertia, release it and dock for credit. Reset the sector and repeat without duplicate credit. Use simple geometry until the central interaction is convincing. Collect a reproducible playtest before adding content.
+**First tow** is playable locally. See [M1 checks and remaining playtest work](features/first-tow/PLAYTEST.md). Thrust, turn, latch one fragment, feel its inertia, release it and dock for credit. Reset the sector and repeat without duplicate credit. Use simple geometry until the central interaction is convincing. Collect a reproducible playtest before adding content.
 
 ## Delivery order
 
@@ -35,6 +35,6 @@ Run `scripts/accept.sh` in CI and locally. M0 checks project integrity. Expand c
 
 **M1 regression cases** — Compare loaded and empty acceleration under identical thrust. Test detach during a turn, docking the same ID twice and replaying the same sector seed.
 
-**Playtest** — W to thrust, A/D to turn, Space to fire and E to attach or drop cargo. Show a docking guide and a clear fuel warning. Try a fresh start, pause and resume, failure and immediate retry. Record what felt controllable, what failed and the precise steps to reproduce it. Check frame pacing on real hardware before expanding visual effects.
+**Expedition playtest target (including future milestones)** — W to thrust, A/D to turn, Space to fire and E to attach or drop cargo. Show a docking guide and a clear fuel warning. Try a fresh start, pause and resume, failure and immediate retry. Record what felt controllable, what failed and the precise steps to reproduce it. Check frame pacing on real hardware before expanding visual effects.
 
 Planned browser home — `salvage.kodade.com`. Serve a static build and cache local assets for offline play. Release packaging, public deployment and DNS are separate decisions.

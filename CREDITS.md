@@ -1,6 +1,6 @@
 # Credits
 
-The starter scene uses original geometry and system or built-in fonts. No external art, music or sound packs are included.
+First tow uses original Three.js geometry, procedural stars and planet, synthesized Web Audio cues and system fonts. No external art, music or sound packs are included.
 
 The [common controls](public/icons/controls.svg) come from [Rebound Reactor](https://github.com/Kodade/rebound-reactor/blob/a3d89ce/public/icons/controls.svg), © 2026 ContractorKeith, used unchanged under the [MIT license](LICENSE). The hook, wordmark, flight instruments and first-tow illustration were created for Orbital Salvage. The two promotional layouts use a Barlow Bold imprint. No font files are bundled.
 
