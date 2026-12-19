@@ -10,6 +10,8 @@ One more piece of wreckage could pay for a new engine. It could also swing wide 
 
 **Working salvage field** is playable locally. The [M2 flight check](features/salvage-field/PLAYTEST.md) covers cutting, multi-piece towing, drone impact, banking and fuel recovery. Human flight observations are still open.
 
+**Expedition loop** is playable locally. The [M3 flight check](features/expedition/PLAYTEST.md) covers the engine, debris crossing, cash-out and versioned station restore. Chrome restored the station offline at both tested viewport sizes. Human flight observations remain open.
+
 ## Delivery order
 
 | ID | Deliverable | Depends on | Done when |
@@ -39,4 +41,4 @@ Run `scripts/accept.sh` in CI and locally. M0 checks project integrity. Expand c
 
 **Expedition playtest target (including future milestones)** — W to thrust, A/D to turn, Space to fire and E to attach or drop cargo. Show a docking guide and a clear fuel warning. Try a fresh start, pause and resume, failure and immediate retry. Record what felt controllable, what failed and the precise steps to reproduce it. Check frame pacing on real hardware before expanding visual effects.
 
-Planned browser home — `salvage.kodade.com`. Serve a static build and cache local assets for offline play. Release packaging, public deployment and DNS are separate decisions.
+Planned browser home — `salvage.kodade.com`. The production build caches local assets for offline play. Release packaging, public deployment and DNS are separate decisions.

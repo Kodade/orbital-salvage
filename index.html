@@ -29,16 +29,16 @@
         <h1><img src="/assets/brand/wordmark.svg" alt="Orbital Salvage"></h1>
         <img class="art" src="/assets/brand/first-tow.png" alt="A tug towing a salvaged engine">
         <div>
-          <strong>M2 / Salvage field</strong>
-          <p>Cut the rock. Swing your haul through the drone.</p>
-          <button id="launch"><svg><use href="/icons/controls.svg#play"/></svg>Launch tug</button>
-          <small>Keyboard required</small>
+          <strong>M3 / Expedition</strong>
+          <p id="brief"></p>
+          <button id="launch"><svg><use href="/icons/controls.svg#play"/></svg><span id="launchLabel">Launch tug</span></button>
+          <small>Keyboard required</small><small id="notice" role="status"></small>
         </div>
       </article>
       <section id="guide">
         <span><kbd>W</kbd> Thrust</span><span><kbd>A</kbd> <kbd>D</kbd> Turn</span>
         <span><kbd>E</kbd> Attach / drop</span><span><kbd>Space</kbd> Fire cutter</span>
-        <p>Aim right at the cracked rock. Press E for each blue target, then thrust toward the amber ring. Each attached piece pays 100 credits once per session.</p>
+        <p>Aim right at the cracked rock. Press E for each blue target, then thrust toward the amber ring. Each piece pays once. Bank 100 cr to boost thrust or brave the debris crossing for double pay.</p>
       </section>
     </main>
     <div id="flight" hidden>
@@ -64,7 +64,16 @@
       <p id="detail"></p>
       <div id="keys"></div>
       <button id="resume">Resume</button>
-      <button id="reset"><svg><use href="/icons/controls.svg#restart"/></svg>Reset sector</button>
+      <button id="reset"><svg><use href="/icons/controls.svg#restart"/></svg><span id="resetLabel">Reset sector</span></button>
+      <div id="station">
+        <p id="inventory" role="status"></p>
+        <button id="buy">Engine +40% thrust · 100 cr</button>
+        <p id="risk">Debris crossing · 200 cr per new piece. The moving red circle destroys your tug and tow. Wait for a gap. No return to this field.</p>
+        <button id="advance">Enter debris crossing</button>
+        <button id="cash">Cash out · Keep balance &amp; engine</button>
+        <button id="next">New expedition</button>
+      </div>
+      <small id="saveWarning" role="alert"></small>
       <button id="title">Return to title</button>
     </dialog>
     <script type="module" src="/src/main.ts"></script>

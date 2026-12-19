@@ -7,7 +7,7 @@ Orchestrate Orbital Salvage in Kodade/orbital-salvage. Work only in this checkou
 Read AGENTS.md, README.md, DESIGN.md, docs/PLAN.md and the current GitHub issues.
 Use the approved artwork and instrument symbols in DESIGN.md. Check that heading, tow direction and the route home read clearly with the HUD hidden.
 Verify the branch and run scripts/accept.sh before editing. Install dependencies with npm ci first.
-Verify current milestone progress against docs/PLAN.md, source and issues, then start with the first unfinished milestone and meet its acceptance in docs/PLAN.md. M2 is playable locally. Use docs/features/salvage-field/PLAYTEST.md for M2 and docs/features/first-tow/PLAYTEST.md for M1 regressions. Human observations remain open on both sheets.
+Verify current milestone progress against docs/PLAN.md, source and issues, then start with the first unfinished milestone and meet its acceptance in docs/PLAN.md. M3 is playable locally. Check docs/features/expedition/PLAYTEST.md first. The production build passed offline reload checks in Chrome. See the flight sheet for setup and results. Use fresh browser profiles for legacy checks because station progress persists. Use docs/features/salvage-field/PLAYTEST.md for M2 and docs/features/first-tow/PLAYTEST.md for M1 regressions. Human observations remain open on all three sheets.
 Run each game task in a fresh Astra 6.3 Medium T3 thread.
 
 Compare loaded and empty acceleration under identical thrust. Test detach during a turn, docking the same ID twice and replaying the same sector seed.
