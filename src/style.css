@@ -71,3 +71,15 @@ h2 { margin: 0; font-size: 30px }
   aside span, #action { font-size: 16px; padding: 8px; gap: 4px }
   #action { font-size: 14px; line-height: 18px }
 }
+#tank, #mission {
+  position: absolute; padding: 8px 12px; background: #241d34; border: 1px solid #817797;
+  font: 600 16px/24px ui-monospace, monospace;
+}
+#tank { left: 16px; top: 72px; display: flex; gap: 8px; color: #a0e7ff }
+#tank.warn { color: #ff756b }
+#mission { left: 50%; transform: translateX(-50%); bottom: 104px; color: #fff1d5; white-space: nowrap }
+@media(max-width:719px) {
+  #tank { left: 8px; top: 64px }
+  #mission { font-size: 14px }
+  #action { font-size: 13px; padding: 6px }
+}

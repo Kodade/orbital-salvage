@@ -6,8 +6,8 @@ Pilot a salvage tug, swing wreckage through drones and bring the haul home in on
 
 **Single-player** · TypeScript · Vite · Three.js · [MIT](LICENSE)
 
-> **Development status — M1**
-> First tow is playable locally with a keyboard. See the [flight check](docs/features/first-tow/PLAYTEST.md). There is no published build yet.
+> **Development status — M2**
+> The salvage field is playable locally with a keyboard. See the [M2 flight check](docs/features/salvage-field/PLAYTEST.md) and [original tow](docs/features/first-tow/PLAYTEST.md). There is no published build yet.
 
 One more piece of wreckage could pay for a new engine. It could also swing wide on the final turn and smash the cargo you already saved. Your tow line doubles as a weapon.
 
@@ -26,7 +26,11 @@ Look down on a 3D mining field. Use warm running lights for the safe dock, a bri
 
 Choose **Launch tug**, press **E** to attach the nearby engine and hold **W** toward the amber ring. Steer with **A/D**. Press **E** again to drop the engine. Blue brackets show when you can reattach. Enter the ring with the engine attached to bank 100 credits.
 
-**R** resets the sector. The station remembers paid IDs until page reload, including across a return to title. **Esc** pauses or resumes, **?** opens help, **H** toggles instruments and **M** toggles sound. Space to fire and fuel management are planned.
+For a larger haul, turn right with **D** until the sight turns gold. Press **Space** to split the rock. Turn back toward the dock with **A** and tap **E** once per bracketed piece. With no target in reach, **E** drops the load. **X** always drops all lines. Swing a moving load through the red patrol drone. Each attached piece pays 100 credits on its first delivery.
+
+**W** burns a full tank in 15 seconds. Coast to conserve fuel. At 20% the tank warns you. At zero you lose the tow and can retry immediately.
+
+**R** resets the sector. The station remembers paid IDs until page reload, including across a return to title. **Esc** pauses or resumes, **?** opens help, **H** toggles instruments and **M** toggles sound.
 
 ## Run locally
 

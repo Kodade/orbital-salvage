@@ -1,6 +1,6 @@
 import { edgePointer } from './display.ts'
 import * as T from 'three'
-import { dock, eligible, distance, reach, type Flight } from './game/flight.ts'
+import { aim, dock, target, rockRadius, distance, reach, type Flight } from './game/flight.ts'
 
 const gold = 0xffb523, steel = 0x817797, black = 0x20182e, white = 0xfff1d5
 const scene = new T.Scene()
@@ -36,6 +36,40 @@ function assembly(w: number, h: number) {
 
 const tug = assembly(1.8, 1.9)
 const pod = assembly(1.55, 1.85)
+// Faceted ore with a bright cut seam and different exposed mineral bands.
+function mineral(radius: number, color: number, seam: number) {
+  const rock = assembly(radius * 1.5, radius * 1.5)
+  const stone = new T.Mesh(new T.DodecahedronGeometry(radius),
+    new T.MeshStandardMaterial({ color, flatShading: true }))
+  stone.rotation.set(0.4, 0.25, 0.2)
+  rock.add(stone)
+  for (const side of [-1, 1]) {
+    const vein = plate(rock, seam, side * radius * 0.12, side * radius * 0.34,
+      radius, 0.14, radius * 0.76, true)
+    vein.rotation.z = -0.48
+  }
+  plate(rock, seam, 0, 0, radius, radius * 0.55, 0.13, true)
+  return rock
+}
+const asteroid = mineral(rockRadius, 0x978796, gold)
+const loads = [pod, mineral(0.86, 0xb87852, white), mineral(1, 0x7361ab, 0xbca5ff)]
+const drone = assembly(2.1, 1.1)
+const alarm = 0xff756b
+plate(drone, black, 0, 0, 0, 2.2, 0.48)
+plate(drone, steel, 0, 0, 0.1, 1.1, 1.35)
+plate(drone, black, 0, 0, 0.2, 0.95, 0.8)
+const eye = new T.Mesh(new T.CircleGeometry(0.32, 20), new T.MeshBasicMaterial({ color: alarm }))
+eye.position.z = 0.4
+drone.add(eye)
+const lights: T.Mesh<T.BufferGeometry, T.MeshBasicMaterial | T.MeshStandardMaterial>[] = [eye]
+const scan = new T.Mesh(new T.CircleGeometry(2.5, 24, -Math.PI / 2 - 0.36, 0.72),
+  new T.MeshBasicMaterial({ color: alarm, transparent: true, opacity: 0.18 }))
+drone.add(scan)
+for (const side of [-1, 1]) {
+  plate(drone, black, side, 0, 0.1, 0.42, 1.65)
+  lights.push(plate(drone, alarm, side, 0, 0.3, 0.21, 1.32, true))
+  plate(drone, white, side, -0.72, 0.3, 0.32, 0.12)
+}
 const station = assembly(8, 1)
 station.position.set(dock.x, dock.y, -2)
 station.children[0].position.y = 3.3
@@ -100,7 +134,8 @@ export function resize() {
 }
 
 export function pose(s: Flight) {
-  return { x: s.tug.x, y: s.tug.y, cx: s.cargo.x, cy: s.cargo.y, heading: s.heading }
+  return { x: s.tug.x, y: s.tug.y, drone: s.drone.x,
+    pieces: s.pieces.map(({ x, y }) => ({ x, y })), heading: s.heading }
 }
 
 function pointer(point: ReturnType<typeof edgePointer>, color: string) {
@@ -121,12 +156,23 @@ function pointer(point: ReturnType<typeof edgePointer>, color: string) {
 export function draw(s: Flight, prev: ReturnType<typeof pose>, alpha: number, thrust: boolean, glint: boolean) {
   const mix = (a: number, b: number) => a + (b - a) * alpha
   const x = mix(prev.x, s.tug.x), y = mix(prev.y, s.tug.y)
-  const cx = mix(prev.cx, s.cargo.x), cy = mix(prev.cy, s.cargo.y)
+  asteroid.visible = !s.rock.cut
+  asteroid.position.set(s.rock.x, s.rock.y, 0)
+  asteroid.rotation.z = reduced.matches ? 0 : s.ticks / 520
+  drone.position.set(mix(prev.drone, s.drone.x), s.drone.y, -0.8)
+  drone.rotation.z = s.drone.disabled ? -0.7 : Math.atan2(x - drone.position.x, drone.position.y - y)
+  scan.visible = !s.drone.disabled
+  for (const light of lights) light.material.color.setHex(s.drone.disabled ? steel : alarm)
+  loads.forEach((mesh, i) => {
+    const p = s.pieces[i]
+    mesh.visible = !!p && !s.result
+    if (!p) return
+    const old = prev.pieces[i] ?? p
+    mesh.position.set(mix(old.x, p.x), mix(old.y, p.y), 0)
+  })
   const heading = mix(prev.heading, s.heading)
   tug.position.set(x, y, 2)
   tug.rotation.z = -heading
-  pod.position.set(cx, cy, 0)
-  pod.visible = !s.result
   for (const jet of jets) {
     jet.scale.y = thrust ? 1 : 0.32
     jet.position.y = -1 - jet.scale.y / 2
@@ -140,33 +186,56 @@ export function draw(s: Flight, prev: ReturnType<typeof pose>, alpha: number, th
   const py = (v: number) => innerHeight / 2 - (v - camera.position.y) * scale
   const home = edgePointer(px(dock.x), py(dock.y), innerWidth, innerHeight)
   pointer(home, '#ffb523')
-  const u = px(cx), v = py(cy)
-  if (!s.attached && !s.result) pointer(edgePointer(u, v, innerWidth, innerHeight, home), '#a0e7ff')
-  if (s.attached) {
-    const a = x - Math.sin(heading), b = y - Math.cos(heading)
-    const slack = Math.max(0, reach - distance({ x: a, y: b }, { x: cx, y: cy }))
+  const shot = s.shot && s.ticks < s.shot.until ? s.shot : null
+  const ray = shot ?? aim(s)
+  // Keep a short sight after the cut so the pilot can line up for the tow.
+  if (shot || distance(s.tug, s.rock) < 14) {
+    pen.save()
+    pen.strokeStyle = ray.hit ? '#ffb523' : '#fff1d5'
+    pen.lineWidth = shot ? 4 : 2
+    if (!shot) pen.setLineDash([3, 9])
     pen.beginPath()
-    pen.moveTo(px(a), py(b))
-    pen.quadraticCurveTo((px(a) + u) / 2 + slack * scale * 0.42, (py(b) + v) / 2, u, v)
-    pen.lineWidth = 6
-    pen.strokeStyle = '#110c1d'
+    pen.moveTo(px(ray.from.x) + Math.sin(heading) * scale, py(ray.from.y) - Math.cos(heading) * scale)
+    if (!shot && s.rock.cut) {
+      pen.lineTo(px(x + Math.sin(heading) * 4), py(y + Math.cos(heading) * 4))
+    } else pen.lineTo(px(ray.to.x), py(ray.to.y))
     pen.stroke()
-    pen.lineWidth = 3
-    pen.strokeStyle = '#a0e7ff'
-    pen.stroke()
+    pen.restore()
   }
-  if (s.attached || eligible(s)) {
-    pen.strokeStyle = glint && !reduced.matches ? '#fff' : '#a0e7ff'
-    pen.lineWidth = glint && !reduced.matches ? 4 : 2
-    const r = scale * 1.2
-    for (const side of [-1, 1]) {
+  const next = target(s)
+  const closest = s.pieces.reduce((a, b) => distance(a, s.tug) < distance(b, s.tug) ? a : b)
+  if (s.result) return
+  for (const [i, p] of s.pieces.entries()) {
+    const attached = s.towed.has(p.id)
+    const { x: cx, y: cy } = loads[i].position
+    const u = px(cx), v = py(cy)
+    if (!attached && !s.attached && p === closest) pointer(edgePointer(u, v, innerWidth, innerHeight, home), '#a0e7ff')
+    if (attached) {
+      const a = x - Math.sin(heading), b = y - Math.cos(heading)
+      const slack = Math.max(0, reach - distance({ x: a, y: b }, { x: cx, y: cy }))
       pen.beginPath()
-      const inner = u + side * (s.attached ? 0 : r * 0.55)
-      pen.moveTo(inner, v - r)
-      pen.lineTo(u + side * r, v - r)
-      pen.lineTo(u + side * r, v + r)
-      pen.lineTo(inner, v + r)
+      pen.moveTo(px(a), py(b))
+      pen.quadraticCurveTo((px(a) + u) / 2 + slack * scale * 0.42, (py(b) + v) / 2, u, v)
+      pen.lineWidth = 6
+      pen.strokeStyle = '#110c1d'
       pen.stroke()
+      pen.lineWidth = 3
+      pen.strokeStyle = '#a0e7ff'
+      pen.stroke()
+    }
+    if (attached || p === next) {
+      pen.strokeStyle = glint && !reduced.matches ? '#fff' : '#a0e7ff'
+      pen.lineWidth = glint && !reduced.matches ? 4 : 2
+      const r = scale * 1.2
+      for (const side of [-1, 1]) {
+        pen.beginPath()
+        const inner = u + side * (attached ? 0 : r * 0.55)
+        pen.moveTo(inner, v - r)
+        pen.lineTo(u + side * r, v - r)
+        pen.lineTo(u + side * r, v + r)
+        pen.lineTo(inner, v + r)
+        pen.stroke()
+      }
     }
   }
 }

@@ -8,6 +8,8 @@ One more piece of wreckage could pay for a new engine. It could also swing wide 
 
 **First tow** is playable locally. See [M1 checks and remaining playtest work](features/first-tow/PLAYTEST.md). Thrust, turn, latch one fragment, feel its inertia, release it and dock for credit. Reset the sector and repeat without duplicate credit. Use simple geometry until the central interaction is convincing. Collect a reproducible playtest before adding content.
 
+**Working salvage field** is playable locally. The [M2 flight check](features/salvage-field/PLAYTEST.md) covers cutting, multi-piece towing, drone impact, banking and fuel recovery. Human flight observations are still open.
+
 ## Delivery order
 
 | ID | Deliverable | Depends on | Done when |
