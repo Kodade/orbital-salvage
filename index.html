@@ -21,11 +21,50 @@
   </head>
   <body>
     <main>
-      <canvas width="320" height="320" aria-hidden="true"></canvas>
-      <p>Ködade Arcade &nbsp; / &nbsp; M0</p>
-      <h1>Orbital Salvage</h1>
-      <footer>Development preview · First tow coming next</footer>
+      <header>
+        <img src="/assets/brand/mark.svg" width="40" alt=""> Ködade Arcade
+        <a href="https://github.com/Kodade/orbital-salvage">Source ↗</a>
+      </header>
+      <article>
+        <h1><img src="/assets/brand/wordmark.svg" alt="Orbital Salvage"></h1>
+        <img class="art" src="/assets/brand/first-tow.png" alt="A tug towing a salvaged engine">
+        <div>
+          <strong>M1 / First tow</strong>
+          <p>Haul one engine through the amber lights.</p>
+          <button id="launch"><svg><use href="/icons/controls.svg#play"/></svg>Launch tug</button>
+          <small>Keyboard required</small>
+        </div>
+      </article>
+      <section id="guide">
+        <span><kbd>W</kbd> Thrust</span><span><kbd>A</kbd> <kbd>D</kbd> Turn</span>
+        <span><kbd>E</kbd> Attach / drop</span><span><kbd>Space</kbd> Fire (planned)</span>
+        <p>Enter the dock ring with the engine attached to bank 100 credits. Reset to practice the same tow. Each engine pays once per session.</p>
+      </section>
     </main>
+    <div id="flight" hidden>
+      <div id="planet"></div>
+      <canvas id="world"></canvas><canvas id="markers"></canvas>
+      <div id="hud">
+        <aside>
+          <span><svg><use href="/icons/instruments.svg#dock"/></svg><b id="bearing">↑</b><output id="range"></output></span>
+          <span><svg><use href="/icons/instruments.svg#cargo"/></svg><output id="mass"></output> · <output id="credits"></output></span>
+        </aside>
+        <nav>
+          <span id="action"></span>
+          <button id="mute" aria-label="Mute"><svg><use href="/icons/controls.svg#sound"/></svg></button>
+          <button id="help" aria-label="Keyboard help">?</button>
+          <button id="pause" aria-label="Pause"><svg><use href="/icons/controls.svg#pause"/></svg></button>
+        </nav>
+      </div>
+    </div>
+    <dialog aria-labelledby="status">
+      <h2 id="status"></h2>
+      <p id="detail"></p>
+      <div id="keys"></div>
+      <button id="resume">Resume</button>
+      <button id="reset"><svg><use href="/icons/controls.svg#restart"/></svg>Reset sector</button>
+      <button id="title">Return to title</button>
+    </dialog>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

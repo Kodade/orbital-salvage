@@ -1,6 +1,6 @@
 # Orbital Salvage
 
-Pilot a salvage tug, swing wreckage through drones and bring the haul home in one piece. M0 is the runnable scaffold. Start with [the handoff](docs/HANDOFF.md) and verify the [milestone plan](docs/PLAN.md) against current issues and source.
+Pilot a salvage tug, swing wreckage through drones and bring the haul home in one piece. M1 First tow is playable locally. Start with [the handoff](docs/HANDOFF.md) and verify the [milestone plan](docs/PLAN.md) against current issues and source. Human observations on the [M1 flight sheet](docs/features/first-tow/PLAYTEST.md) remain open.
 
 ## Local workflow
 

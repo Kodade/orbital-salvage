@@ -6,12 +6,12 @@ Pilot a salvage tug, swing wreckage through drones and bring the haul home in on
 
 **Single-player** · TypeScript · Vite · Three.js · [MIT](LICENSE)
 
-> **Development status — M0**
-> The starter scene and automated checks are ready. Gameplay below is the design for upcoming milestones. There is no published build yet.
+> **Development status — M1**
+> First tow is playable locally with a keyboard. See the [flight check](docs/features/first-tow/PLAYTEST.md). There is no published build yet.
 
 One more piece of wreckage could pay for a new engine. It could also swing wide on the final turn and smash the cargo you already saved. Your tow line doubles as a weapon.
 
-## How a session plays
+## Planned expedition loop
 
 1. Leave the recovery station with a laser, a tractor beam and a limited fuel supply.
 2. Cut open rocks and derelicts, attach valuable fragments and decide how much mass you can handle.
@@ -24,9 +24,11 @@ See the [design guide](DESIGN.md) for the flight instruments, landing page, iden
 
 Look down on a 3D mining field. Use warm running lights for the safe dock, a bright tether for tension and a muted planet far behind the play plane. The silhouette of a tumbling rock should communicate its size.
 
-**Proposed controls** — W to thrust, A/D to turn, Space to fire and E to attach or drop cargo. Show a docking guide and a clear fuel warning.
+Choose **Launch tug**, press **E** to attach the nearby engine and hold **W** toward the amber ring. Steer with **A/D**. Press **E** again to drop the engine. Blue brackets show when you can reattach. Enter the ring with the engine attached to bank 100 credits.
 
-## Run the scaffold
+**R** resets the sector. The station remembers paid IDs until page reload, including across a return to title. **Esc** pauses or resumes, **?** opens help, **H** toggles instruments and **M** toggles sound. Space to fire and fuel management are planned.
+
+## Run locally
 
 Use Node.js 24 LTS and npm. Open the local URL printed by Vite. From the repository root run
 
@@ -38,10 +40,6 @@ scripts/accept.sh
 ```
 
 `npm test` runs Node tests, `npm run lint` checks types and `npm run build` writes static files to `dist/`. Use `npm run preview` to inspect that build.
-
-## First playable build
-
-Thrust, turn, latch one fragment, feel its inertia, release it and dock for credit. Reset the sector and repeat without duplicate credit.
 
 ## Roadmap
 

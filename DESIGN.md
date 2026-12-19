@@ -2,7 +2,7 @@
 
 ![Orbital Salvage. A yellow tug tows an engine pod above a violet planet.](assets/brand/repo-header.png)
 
-The visual direction pairs the worn paint of a working tug with the quiet scale of a gas giant. Use this guide for the game and landing page. M0 remains a development preview.
+The visual direction pairs the worn paint of a working tug with the quiet scale of a gas giant. Use this guide for the game and landing page. Review the current build against the [M1 flight sheet](docs/features/first-tow/PLAYTEST.md). Its human observations remain open.
 
 ## The first tow
 
