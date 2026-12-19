@@ -1,4 +1,16 @@
-import { dt, type Flight } from './game/flight.ts'
+import { aim, distance, dt, type Flight } from './game/flight.ts'
+
+export function objective(game: Flight) {
+  if (game.drone.disabled) {
+    return game.attached ? '✓ Drone disabled · Dock amber' : '✓ Drone disabled · Follow blue'
+  }
+  if (!game.rock.cut && distance(game.tug, game.rock) < 14) {
+    return aim(game).hit ? 'On target · Space to cut' : 'Aim at the rock · Space to fire'
+  }
+  if (!game.attached) return 'Follow blue to cargo'
+  if (game.rock.cut && distance(game.tug, game.drone) < 12) return 'Swing cargo into the red drone'
+  return 'Dock inside the amber ring'
+}
 
 // Sample every physics tick, even when several ticks share a rendered frame.
 export function warningTicks(remaining: number, game: Flight) {
