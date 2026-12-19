@@ -29,10 +29,11 @@ export function toggleMute() {
   return muted
 }
 
-export function signal(docked: boolean) {
+export function signal(event: 'dock' | 'latch' | 'fuel' | 'hit') {
   if (!context || muted) return
   const audio = context
-  const notes = docked ? [523, 784] : [1370, 430]
+  const docked = event === 'dock'
+  const notes = event === 'fuel' ? [294] : event === 'hit' ? [190, 90] : docked ? [523, 784] : [1370, 430]
   notes.forEach((hz, i) => {
     const tone = audio.createOscillator()
     const gain = audio.createGain()
