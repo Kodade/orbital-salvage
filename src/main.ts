@@ -1,5 +1,5 @@
-import { warningTicks } from './display.ts'
-import { distance, dock, dt, aim, capacity, lowFuel, drop, fire, target, latch, reset, sector, step } from './game/flight.ts'
+import { objective, warningTicks } from './display.ts'
+import { distance, dock, dt, capacity, lowFuel, drop, fire, target, latch, reset, sector, step } from './game/flight.ts'
 import { draw, pose, resize } from './view.ts'
 import { power, signal, startAudio, toggleMute } from './audio.ts'
 
@@ -13,15 +13,6 @@ let warning = 0, startingCredits = 0
 let running = false, pending = 0
 let last = 0, elapsed = 0, flashUntil = 0
 
-function objective() {
-  if (game.drone.disabled) return '✓ Drone disabled · Dock amber'
-  if (!game.rock.cut && distance(game.tug, game.rock) < 14) {
-    return aim(game).hit ? 'On target · Space to cut' : 'Aim at the rock · Space to fire'
-  }
-  if (game.rock.cut && distance(game.tug, game.drone) < 12) return 'Swing cargo into the red drone'
-  return game.attached ? 'Dock inside the amber ring' : 'Follow blue to cargo'
-}
-
 function instruments() {
   const { tug, attached, strain } = game
   const angle = Math.atan2(dock.x - tug.x, dock.y - tug.y)
@@ -34,7 +25,7 @@ function instruments() {
   get('fuel').textContent = '▰'.repeat(bars) + '▱'.repeat(10 - bars) + ' ' + fuel + '%'
     + (game.fuel <= lowFuel ? ' Low fuel' : '')
   get('tank').classList.toggle('warn', game.fuel <= lowFuel)
-  get('mission').textContent = objective()
+  get('mission').textContent = objective(game)
   const next = target(game)
   get('credits').textContent = game.bank.size * 100 + ' cr'
   const filled = Math.ceil(strain * 6)

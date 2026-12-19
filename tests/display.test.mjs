@@ -1,7 +1,29 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { edgePointer, warningTicks } from '../src/display.ts'
-import { dock, dt, latch, reset, sector, step } from '../src/game/flight.ts'
+import { edgePointer, objective, warningTicks } from '../src/display.ts'
+import { dock, drop, dt, fire, latch, reset, sector, step } from '../src/game/flight.ts'
+
+test('guidance follows the load before and after a drone strike', () => {
+  const game = sector()
+  assert.match(objective(game), /Aim at the rock/)
+  game.heading = Math.PI / 4
+  assert.match(objective(game), /On target/)
+  fire(game)
+  game.heading = 0
+  assert.equal(objective(game), 'Follow blue to cargo')
+  latch(game)
+  assert.match(objective(game), /Swing cargo/)
+  drop(game)
+  assert.equal(objective(game), 'Follow blue to cargo')
+
+  latch(game)
+  game.drone.disabled = true
+  assert.equal(objective(game), '✓ Drone disabled · Dock amber')
+  drop(game)
+  assert.equal(objective(game), '✓ Drone disabled · Follow blue')
+  latch(game)
+  assert.equal(objective(game), '✓ Drone disabled · Dock amber')
+})
 
 for (const [width, height] of [[360, 800], [1280, 720]]) {
   test('loose engine and dock retain distinct bearings at width ' + width, () => {
