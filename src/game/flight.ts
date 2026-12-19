@@ -16,24 +16,26 @@ export const laserRange = 12
 export const rockRadius = 1.55
 const impactRadius = 1.8
 
-export function sector(seed = 17, bank = new Set<string>()) {
+export function sector(seed = 17, bank = new Set<string>(), engine = false, hard = false) {
   const offset = Math.sin(seed) * 1.4
   const cargo = piece(seed + '/engine', offset, -5, 8)
   const rock = { x: 3.25 + offset * 0.1, y: 3.25, cut: false }
   return {
-    seed, bank, tug: body(0, 0, 10), cargo, pieces: [cargo], rock,
+    seed, bank, engine, hard,
+    storm: hard ? { x: 7, y: 12 + offset, radius: 2.5 } : null,
+    tug: body(0, 0, 10), cargo, pieces: [cargo], rock,
     drone: { x: 3, y: 7.5, disabled: false }, ticks: 0, fuel: capacity,
     shot: null as null | { from: Point, to: Point, until: number, hit: boolean },
     towed: new Set<string>(),
     get attached() { return this.towed.size > 0 },
     id: cargo.id, heading: 0, strain: 0,
-    result: '' as '' | 'paid' | 'practice' | 'empty',
+    result: '' as '' | 'paid' | 'practice' | 'empty' | 'wreck',
   }
 }
 export type Flight = ReturnType<typeof sector>
 
 export function reset(s: Flight) {
-  return sector(s.seed, s.bank)
+  return sector(s.seed, s.bank, s.engine, s.hard)
 }
 
 export function stern(s: Flight) {
@@ -122,7 +124,7 @@ export function step(s: Flight, thrust = false, direction = 0) {
   const outside = !drone.disabled && s.attached
     ? s.pieces.filter(p => s.towed.has(p.id) && distance(p, drone) > impactRadius)
     : []
-  const dv = thrust ? towAcceleration(90, tug.mass, 0) * dt : 0
+  const dv = thrust ? towAcceleration(s.engine ? 126 : 90, tug.mass, 0) * dt : 0
   tug.vx += Math.sin(s.heading) * dv
   tug.vy += Math.cos(s.heading) * dv
   for (const b of [tug, ...s.pieces]) {
@@ -157,6 +159,14 @@ export function step(s: Flight, thrust = false, direction = 0) {
     }
   }
 
+  if (s.storm) {
+    s.storm.x = 7 * Math.cos(s.ticks * dt * 0.65)
+    if (distance(tug, s.storm) <= s.storm.radius) {
+      drop(s)
+      s.result = 'wreck'
+      return
+    }
+  }
   if (!drone.disabled) {
     drone.x = 3 + Math.sin(s.ticks * dt * 1.5) * 0.5
     drone.disabled = outside.some(p => distance(p, drone) <= impactRadius

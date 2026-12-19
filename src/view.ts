@@ -184,6 +184,35 @@ export function draw(s: Flight, prev: ReturnType<typeof pose>, alpha: number, th
   pen.clearRect(0, 0, innerWidth, innerHeight)
   const px = (v: number) => innerWidth / 2 + (v - camera.position.x) * scale
   const py = (v: number) => innerHeight / 2 - (v - camera.position.y) * scale
+  if (s.storm) {
+    const { x, y, radius } = s.storm
+    pen.save()
+    pen.strokeStyle = '#ff756b'
+    pen.lineWidth = 3
+    pen.setLineDash([6, 6])
+    pen.beginPath()
+    pen.moveTo(px(-7), py(y))
+    pen.lineTo(px(7), py(y))
+    pen.stroke()
+    pen.setLineDash([])
+    pen.translate(px(x), py(y))
+    pen.scale(scale, scale)
+    pen.lineWidth = 0.12
+    pen.fillStyle = '#451f32cc'
+    pen.beginPath()
+    pen.arc(0, 0, radius, 0, 2 * Math.PI)
+    pen.fill()
+    pen.stroke()
+    pen.fillStyle = '#ff756b'
+    for (const [u, v, size] of [[-1, -1, .6], [.8, -.5, .9], [-.4, .9, 1], [1, 1, .4]]) {
+      pen.save()
+      pen.translate(u, v)
+      pen.rotate(u)
+      pen.fillRect(-size / 2, -size / 2, size, size)
+      pen.restore()
+    }
+    pen.restore()
+  }
   const home = edgePointer(px(dock.x), py(dock.y), innerWidth, innerHeight)
   pointer(home, '#ffb523')
   const shot = s.shot && s.ticks < s.shot.until ? s.shot : null

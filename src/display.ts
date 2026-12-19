@@ -1,6 +1,8 @@
 import { aim, distance, dt, type Flight } from './game/flight.ts'
 
 export function objective(game: Flight) {
+  if (game.storm && Math.abs(game.tug.y - game.storm.y) < 10)
+    return 'Avoid red debris · Tug at risk'
   if (game.drone.disabled) {
     return game.attached ? '✓ Drone disabled · Dock amber' : '✓ Drone disabled · Follow blue'
   }

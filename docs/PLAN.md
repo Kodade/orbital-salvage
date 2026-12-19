@@ -10,6 +10,8 @@ One more piece of wreckage could pay for a new engine. It could also swing wide 
 
 **Working salvage field** is playable locally. The [M2 flight check](features/salvage-field/PLAYTEST.md) covers cutting, multi-piece towing, drone impact, banking and fuel recovery. Human flight observations are still open.
 
+**Expedition loop** is playable locally. The [M3 flight check](features/expedition/PLAYTEST.md) covers the engine, debris crossing, cash-out and versioned station restore. Network-offline reload awaits cache integration. Human flight observations remain open.
+
 ## Delivery order
 
 | ID | Deliverable | Depends on | Done when |

@@ -83,3 +83,13 @@ h2 { margin: 0; font-size: 30px }
   #mission { font-size: 14px }
   #action { font-size: 13px; padding: 6px }
 }
+
+#notice, #saveWarning { color: #ff756b }
+#notice { max-width: 42% }
+#inventory { color: #a0e7ff; font-weight: bold }
+#next { background: #ffb523; color: #110c1d }
+@media(max-width:719px) {
+  #notice { max-width: none }
+  dialog { padding: 16px }
+  dialog button { font-size: 16px }
+}

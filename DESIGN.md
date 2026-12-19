@@ -2,7 +2,7 @@
 
 ![Orbital Salvage. A yellow tug tows an engine pod above a violet planet.](assets/brand/repo-header.png)
 
-The visual direction pairs the worn paint of a working tug with the quiet scale of a gas giant. Use this guide for the game and landing page. Review the current build against the [M2 flight sheet](docs/features/salvage-field/PLAYTEST.md). Keep the [M1 flight sheet](docs/features/first-tow/PLAYTEST.md) for regression checks. Human observations remain open on both.
+The visual direction pairs the worn paint of a working tug with the quiet scale of a gas giant. Use this guide for the game and landing page. Review the current build against the [M3 expedition sheet](docs/features/expedition/PLAYTEST.md). A dashed alarm track marks the debris crossing. Keep the solid impact circle moving even under reduced motion so pilots can time a gap. Retain the [M2 flight sheet](docs/features/salvage-field/PLAYTEST.md). Keep the [M1 flight sheet](docs/features/first-tow/PLAYTEST.md) for regression checks. Human observations remain open on all three.
 
 ## The first tow
 
