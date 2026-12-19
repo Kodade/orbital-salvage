@@ -3,8 +3,8 @@ set -eu
 cd "$(dirname "$0")/.."
 
 npm run lint
-npm test
 npm run build
+npm test
 test -s dist/index.html
 test -s dist/icons/instruments.svg
 test -s dist/icons/controls.svg
