@@ -1,3 +1,5 @@
+![Orbital Salvage — a yellow tug hauling a salvaged engine above a violet planet](assets/brand/repo-header.png)
+
 # Orbital Salvage
 
 Pilot a salvage tug, swing wreckage through drones and bring the haul home in one piece.
@@ -17,6 +19,8 @@ One more piece of wreckage could pay for a new engine. It could also swing wide 
 4. Dock to bank salvage. Spend it on engines, shields, cargo capacity or weapons, then cash out or tackle a harder sector.
 
 ## Feel and controls
+
+See the [design guide](DESIGN.md) for the flight instruments, landing page, identity and [social card](public/orbital-salvage-social.png).
 
 Look down on a 3D mining field. Use warm running lights for the safe dock, a bright tether for tension and a muted planet far behind the play plane. The silhouette of a tumbling rock should communicate its size.
 
