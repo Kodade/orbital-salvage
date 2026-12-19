@@ -51,7 +51,13 @@ npm run dev
 scripts/accept.sh
 ```
 
-`npm test` runs Node tests, `npm run lint` checks types and `npm run build` writes static files to `dist/`. Use `npm run preview` to inspect that build.
+`npm test` runs Node tests, `npm run lint` checks types and `npm run build` writes static files to `dist/`. Run `npm run preview` after the build to try offline play.
+
+## Play offline
+
+Open the printed localhost URL online and let the service worker finish installing. Reload online until the worker controls the page, then disconnect and reload normally. Use the same browser profile and origin (protocol, host and port). The development server does not install the worker.
+
+For an update, visit online, let the new worker install, then close all old game tabs and reopen the URL. Without service worker support, you can still play online. Station saves live in local storage, separate from the game cache. See the [offline check](docs/features/expedition/PLAYTEST.md#offline-reload).
 
 ## Roadmap
 
@@ -65,7 +71,7 @@ See the [build plan](docs/PLAN.md) for dependencies, the [issue tracker](https:/
 
 Keep a seeded sector, planar positions, velocities, mass and a bounded tether constraint in TypeScript. Three.js draws interpolated poses. Separate unbanked cargo IDs from station inventory and settle each ID once.
 
-Planned browser home — `salvage.kodade.com`. Serve a static build and cache local assets for offline play. Keep saves and records on the player's device. No sign-in, multiplayer, telemetry or game server. Bundle runtime resources locally.
+Planned browser home — `salvage.kodade.com`. The production build caches local assets for offline play. Saves stay on the player’s device. No sign-in, multiplayer, telemetry or game server. Bundle runtime resources locally.
 
 ## Contributing and license
 
