@@ -26,6 +26,40 @@ function haul(s) {
   assert.equal(s.towed.size, 3)
 }
 
+function maneuver(keys) {
+  const s = sector()
+  haul(s)
+  for (const key of keys.split(' ')) {
+    fly(s, 60, key.includes('W'), key.includes('A') ? -1 : key.includes('D') ? 1 : 0)
+  }
+  return s
+}
+
+test('ore accelerating out of a slow overlap leaves the patrol active', () => {
+  const s = maneuver('WA D . W W . WD WA WA W')
+  fly(s, 35, true, -1)
+  const ore = s.pieces[1]
+  const before = distance(ore, s.drone)
+  assert.ok(before < 1.8 && Math.hypot(ore.vx, ore.vy) < 3)
+  assert.equal(s.drone.disabled, false)
+  fly(s, 1, true, -1)
+  assert.ok(distance(ore, s.drone) > before && distance(ore, s.drone) < 1.8)
+  assert.ok(Math.hypot(ore.vx, ore.vy) > 3)
+  assert.equal(s.drone.disabled, false)
+})
+
+test('three cables stay bounded through a tight powered turn after coasting', () => {
+  const s = maneuver('WA WA WD W W WA WA D W WD W D .')
+  for (let i = 0; i < 60; i++) {
+    fly(s, 1, true, 1)
+    for (const [index, p] of s.pieces.entries()) {
+      for (const other of s.pieces.slice(0, index)) assert.ok(distance(p, other) >= 2 - 1e-8)
+    }
+  }
+  assert.equal(s.towed.size, 3)
+  assert.equal(s.ticks, 916)
+})
+
 test('cutter misses straight ahead, behind and beyond range, then splits once per seed', () => {
   const s = sector()
   fire(s)

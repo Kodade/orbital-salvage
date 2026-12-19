@@ -14,6 +14,7 @@ export const capacity = 15 * 120
 export const lowFuel = capacity / 5
 export const laserRange = 12
 export const rockRadius = 1.55
+const impactRadius = 1.8
 
 export function sector(seed = 17, bank = new Set<string>()) {
   const offset = Math.sin(seed) * 1.4
@@ -116,7 +117,11 @@ export function step(s: Flight, thrust = false, direction = 0) {
   }
   const turn = direction * 2.5
   s.heading += turn * dt
-  const { tug } = s
+  const { tug, drone } = s
+  // Only a new entry can strike. A slow overlap may accelerate on the way out.
+  const outside = !drone.disabled && s.attached
+    ? s.pieces.filter(p => s.towed.has(p.id) && distance(p, drone) > impactRadius)
+    : []
   const dv = thrust ? towAcceleration(90, tug.mass, 0) * dt : 0
   tug.vx += Math.sin(s.heading) * dv
   tug.vy += Math.cos(s.heading) * dv
@@ -128,7 +133,8 @@ export function step(s: Flight, thrust = false, direction = 0) {
   }
   s.strain *= 0.965
   // Revisit earlier lines as subsequent loads move the common anchor.
-  for (let i = 0; i < 32; i++) {
+  const maxPasses = 128
+  for (let i = 0; i < maxPasses; i++) {
     let correction = 0
     for (const [index, p] of s.pieces.entries()) {
       for (let j = 0; j < index; j++) {
@@ -139,12 +145,22 @@ export function step(s: Flight, thrust = false, direction = 0) {
       if (s.towed.has(p.id)) correction += constrain(s, tug, p, stern(s), reach, true, turn)
     }
     if (correction < 1e-10 || s.pieces.length === 1) break
+    if (i === maxPasses - 1) {
+      // Finish residual stretch against a fixed stern so later lines cannot undo it.
+      const anchor = stern(s)
+      for (const p of s.pieces) {
+        const d = distance(p, anchor)
+        if (!s.towed.has(p.id) || d <= reach) continue
+        p.x = anchor.x + (p.x - anchor.x) * reach / d
+        p.y = anchor.y + (p.y - anchor.y) * reach / d
+      }
+    }
   }
 
-  const drone = s.drone
   if (!drone.disabled) {
     drone.x = 3 + Math.sin(s.ticks * dt * 1.5) * 0.5
-    drone.disabled = s.pieces.some(p => s.towed.has(p.id) && distance(p, drone) <= 1.8
+    drone.disabled = outside.some(p => distance(p, drone) <= impactRadius
+      && p.vx * (drone.x - p.x) + p.vy * (drone.y - p.y) > 0
       && Math.hypot(p.vx, p.vy) >= 3)
   }
   if (s.attached && distance(tug, dock) <= dock.radius) {
