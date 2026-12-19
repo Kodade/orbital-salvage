@@ -1,3 +1,4 @@
+import { warningTicks } from './display.ts'
 import { distance, dock, dt, eligible, latch, reset, sector, step } from './game/flight.ts'
 import { draw, pose, resize } from './view.ts'
 import { power, signal, startAudio, toggleMute } from './audio.ts'
@@ -8,6 +9,7 @@ const dialog = document.querySelector('dialog')!
 const keys = new Set<string>()
 let game = sector()
 let previous = pose(game)
+let warning = 0
 let running = false, pending = 0
 let last = 0, elapsed = 0, flashUntil = 0
 
@@ -20,9 +22,9 @@ function instruments() {
   get('credits').textContent = game.bank.size * 100 + ' cr'
   const filled = Math.ceil(strain * 6)
   const load = '▰'.repeat(filled) + '▱'.repeat(6 - filled)
-  get('action').classList.toggle('warn', strain >= 0.85)
+  get('action').classList.toggle('warn', warning > 0)
   const prompt = attached
-    ? 'E Drop · ' + load + (strain >= 0.85 ? '\n↔ High strain' : '')
+    ? 'E Drop · ' + load + (warning > 0 ? '\n↔ High strain' : '')
     : eligible(game) ? 'E Attach' : 'Find engine'
   if (get('action').textContent !== prompt) get('action').textContent = prompt
 }
@@ -59,7 +61,7 @@ function resume() {
 function restart() {
   game = reset(game)
   previous = pose(game)
-  elapsed = flashUntil = 0
+  elapsed = flashUntil = warning = 0
   keys.clear()
   get('hud').hidden = false
   resume()
@@ -74,6 +76,7 @@ function frame(now: number) {
   while (elapsed >= dt) {
     previous = pose(game)
     step(game, thrust, turn)
+    warning = warningTicks(warning, game)
     elapsed -= dt
   }
   power(thrust)
@@ -124,6 +127,7 @@ window.addEventListener('keydown', event => {
   if (key === 'Slash') pause(true)
   if (key === 'KeyE') {
     latch(game)
+    warning = 0
     if (game.attached) {
       flashUntil = performance.now() + 140
       signal(false)

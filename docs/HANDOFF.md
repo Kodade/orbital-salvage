@@ -7,7 +7,7 @@ Orchestrate Orbital Salvage in Kodade/orbital-salvage. Work only in this checkou
 Read AGENTS.md, README.md, DESIGN.md, docs/PLAN.md and the current GitHub issues.
 Use the approved artwork and instrument symbols in DESIGN.md. Check that heading, tow direction and the route home read clearly with the HUD hidden.
 Verify the branch and run scripts/accept.sh before editing. Install dependencies with npm ci first.
-Start with the first unfinished milestone. At handoff it is M1, First tow.
+Verify current milestone progress against source and issues. M1 First tow is playable locally. Check docs/features/first-tow/PLAYTEST.md and record the outstanding human playtest before expanding to M2.
 
 Thrust, turn, latch one fragment, feel its inertia, release it and dock for credit. Reset the sector and repeat without duplicate credit.
 

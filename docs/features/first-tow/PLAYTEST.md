@@ -14,6 +14,13 @@ On an Apple M2 Mac, headless Google Chrome driven by Playwright keyboard events 
 
 `scripts/accept.sh` checks types, Node traces, production build and local assets. Traces cover equal thrust, cable bounds, detach during a turn, loose momentum, an empty dock pass, seeded replay, reset and duplicate settlement.
 
+## Headed Chrome review · 2026-12-19
+
+Automated keyboard runs in Chrome 159 on Apple M2 at 360 × 800 and 1280 × 720 confirmed +100, +0 after reset and +0 after returning to title. Switching browser tabs paused flight. Resume required explicit input and cleared thrust stayed off.
+
+- Launch without attaching, press H and hold W for 12 seconds. The blue engine pointer previously covered the amber dock pointer. Both now point back along their respective bearings, with their centers 32 CSS px apart vertically at both sizes.
+- Reset, attach and hold W. Before the fix, the warning lasted about 49 ms at both sizes. Timing the warning class in Chrome after the fix gave 1.03 s at both sizes. Screenshots showed “↔ High strain” with five of six live segments filled. The warning holds for one simulation second after the last high tick. Node traces check decay, expiry, drop, reset and settlement.
+
 ## Still needs a human
 
 Check steering feel, physical window switching, audio balance, strain warning readability and real GPU frame pacing. Headless timing is unsuitable for a device performance claim. No human playtest or physical phone test was run. M1 has no weapons, fuel loss, upgrades or persistent save.

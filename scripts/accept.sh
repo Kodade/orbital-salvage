@@ -9,5 +9,5 @@ test -s dist/index.html
 test -s dist/icons/instruments.svg
 test -s dist/icons/controls.svg
 test -s dist/assets/first-tow-*.png
-cp node_modules/three/LICENSE dist/THREE-LICENSE.txt
+cmp node_modules/three/LICENSE dist/THREE-LICENSE.txt
 echo "accept: ok"

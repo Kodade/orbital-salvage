@@ -1,3 +1,4 @@
+import { edgePointer } from './display.ts'
 import * as T from 'three'
 import { dock, eligible, distance, reach, type Flight } from './game/flight.ts'
 
@@ -102,17 +103,11 @@ export function pose(s: Flight) {
   return { x: s.tug.x, y: s.tug.y, cx: s.cargo.x, cy: s.cargo.y, heading: s.heading }
 }
 
-function pointer(x: number, y: number, color: string) {
-  if (x > 12 && x < innerWidth - 12 && y > 72 && y < innerHeight - 80) return
-  const dx = x - innerWidth / 2, dy = y - innerHeight / 2
-  const factor = Math.min(
-    (innerWidth / 2 - 24) / Math.abs(dx),
-    (innerHeight / 2 - 100) / Math.abs(dy),
-  )
-  if (factor >= 1) return
+function pointer(point: ReturnType<typeof edgePointer>, color: string) {
+  if (!point) return
   pen.save()
-  pen.translate(innerWidth / 2 + dx * factor, innerHeight / 2 + dy * factor)
-  pen.rotate(Math.atan2(dy, dx))
+  pen.translate(point.x, point.y)
+  pen.rotate(point.angle)
   pen.fillStyle = color
   pen.beginPath()
   pen.moveTo(12, 0)
@@ -143,9 +138,10 @@ export function draw(s: Flight, prev: ReturnType<typeof pose>, alpha: number, th
   pen.clearRect(0, 0, innerWidth, innerHeight)
   const px = (v: number) => innerWidth / 2 + (v - camera.position.x) * scale
   const py = (v: number) => innerHeight / 2 - (v - camera.position.y) * scale
-  pointer(px(dock.x), py(dock.y), '#ffb523')
-  if (!s.attached && !s.result) pointer(px(cx), py(cy), '#a0e7ff')
+  const home = edgePointer(px(dock.x), py(dock.y), innerWidth, innerHeight)
+  pointer(home, '#ffb523')
   const u = px(cx), v = py(cy)
+  if (!s.attached && !s.result) pointer(edgePointer(u, v, innerWidth, innerHeight, home), '#a0e7ff')
   if (s.attached) {
     const a = x - Math.sin(heading), b = y - Math.cos(heading)
     const slack = Math.max(0, reach - distance({ x: a, y: b }, { x: cx, y: cy }))
