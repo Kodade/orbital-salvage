@@ -1,5 +1,7 @@
 # Salvage field · M2 flight check
 
+> Historical route. Since [M3](../expedition/PLAYTEST.md), reload preserves station inventory. Use a fresh browser profile for each independent route.
+
 Use Node 24, run `npm ci` and `scripts/accept.sh`, then `npm run preview`. Start with a fresh tab and a keyboard. Keep the tab open across retries.
 
 ## Cut, swing and dock
@@ -7,8 +9,8 @@ Use Node 24, run `npm ci` and `scripts/accept.sh`, then `npm run preview`. Start
 1. Launch and tap Space facing straight up. The beam misses. Hold D about 0.31 seconds until the dotted sight crosses the gold seam and “On target” appears. Release D and press Space. Look for copper and violet pieces.
 2. Hold A for the same duration. Align the short sight straight up between the approach lamps before thrusting. Tap E three times. Each press takes the nearest open bracket within six metres of the stern. Expect 8, 11 and 16 t, with three closed frames and separate blue lines. X releases all cargo even with another piece in reach.
 3. Hold W for roughly five seconds. Watch the right-hand piece swing across the red scanner about three seconds in. A hit stops the patrol, extinguishes the red lights and shows “Drone disabled”. A moving attached load must come within 1.8 m at 3 m/s or faster. The laser and tug cannot disable the drone. Heading and patrol timing matter. If you miss, retry with R. Docking works independently.
-4. Enter the amber ring. Expect +300 cr on the first full delivery. Press R, E and hold W for the [original tow](../first-tow/PLAYTEST.md). Expect +0 cr and 300 cr retained. Return to title and launch again. Only reloading clears station inventory.
-5. To check partial payment in a fresh tab, deliver the engine first for +100 cr. Repeat steps 1–3 with all three pieces for +200 cr. Only IDs still on lines at docking settle.
+4. Enter the amber ring. Expect +300 cr on the first full delivery. Press R, E and hold W for the [original tow](../first-tow/PLAYTEST.md). Expect +0 cr and 300 cr retained. Return to title and launch again.
+5. To check partial payment in a fresh profile, deliver the engine first for +100 cr. Repeat steps 1–3 with all three pieces for +200 cr. Only IDs still on lines at docking settle.
 
 ## Drop and recover
 
@@ -30,4 +32,4 @@ After the fix, Playwright keyboard checks in headless Chrome 159 at both sizes c
 
 Node traces hold D for 38 ticks, fire, hold A for 38 ticks, latch three times and thrust at 120 Hz. They check line bounds, impact and misses, replay, loose cargo, duplicate and mixed banking, exhaustion with cargo and immediate retry. Original M1 tests remain in the gate.
 
-Human steering feel, audio balance, physical window switching, phone hardware and GPU frame pacing remain unverified. The drone patrols and tracks the tug without firing. Session inventory ends on reload. There are no upgrades or persistent saves.
+Human steering feel, audio balance, physical window switching, phone hardware and GPU frame pacing remain unverified. The drone patrols and tracks the tug without firing.
