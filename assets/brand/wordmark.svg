@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 540 210" width="540" height="210" role="img" aria-label="Orbital Salvage">
+<g fill="#FFF1D5" fill-rule="evenodd" transform="translate(0 0) scale(1.00935 1)">
+<path transform="translate(0)" d="M35 0V23H31Q26 23 26 29V71Q26 77 31 77H35V100H26Q0 100 0 75V25Q0 0 26 0Z M44 0H53Q79 0 79 25V75Q79 100 53 100H44V77H48Q53 77 53 71V29Q53 23 48 23H44Z"/>
+<path transform="translate(87)" d="M0 0H52Q77 0 77 23V40Q77 55 64 61L81 100H52L36 60V45H45Q51 45 51 39V29Q51 23 45 23H27V100H0Z"/>
+<path transform="translate(175)" d="M0 0H52Q76 0 76 21V34Q76 45 66 49Q79 53 79 66V78Q79 100 54 100H0V54H14V46H0ZM27 78H46Q52 78 52 72V66Q52 60 46 60H36V40H44Q50 40 50 34V28Q50 22 44 22H27Z"/>
+<path transform="translate(262)" d="M0 0H28V100H0Z"/>
+<path transform="translate(298)" d="M0 0H76V24H52V100H24V24H0Z"/>
+<path transform="translate(374)" d="M0 100L22 0H64L86 100H58L55 83H31L28 100ZM34 63H52L43 17Z"/>
+<path transform="translate(468)" d="M0 0H27V76H67V100H0Z"/>
+</g>
+<g fill="#FFB523" fill-rule="evenodd" transform="translate(0 110) scale(0.92784 1)">
+<path transform="translate(0)" d="M75 31H49V27Q49 21 43 21H33Q27 21 27 27V30Q27 35 34 37L57 43Q77 48 77 66V78Q77 100 53 100H24Q0 100 0 78V68H26V73Q26 79 32 79H44Q50 79 50 73V70Q50 65 43 63L20 57Q1 52 1 34V22Q1 0 25 0H51Q75 0 75 22Z"/>
+<path transform="translate(85)" d="M0 100L22 0H64L86 100H58L55 83H31L28 100ZM34 63H52L43 17Z"/>
+<path transform="translate(179)" d="M0 0H27V76H67V100H0Z"/>
+<path transform="translate(248)" d="M0 0H28L42 79L56 0H84L62 100H22Z"/>
+<path transform="translate(332)" d="M0 100L22 0H64L86 100H58L55 83H31L28 100ZM34 63H52L43 17Z"/>
+<path transform="translate(426)" d="M78 34H52V29Q52 23 46 23H33Q27 23 27 29V71Q27 77 33 77H47Q53 77 53 71V63H39V44H79V76Q79 100 54 100H25Q0 100 0 75V25Q0 0 25 0H54Q78 0 78 24Z"/>
+<path transform="translate(514)" d="M0 0H68V23H27V39H62V60H27V77H68V100H0Z"/>
+</g>
+</svg>

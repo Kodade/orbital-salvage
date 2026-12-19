@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="tug" viewBox="0 0 24 24">
+    <path fill="currentColor" fill-rule="evenodd" d="M6 6l3-4h6l3 4v2h3v12h-6v-3H9v3H3V8h3zm3 1v3h6V7z"/>
+    <path fill="currentColor" d="M4 21h4v2H4zm12 0h4v2h-4z"/>
+  </symbol>
+  <symbol id="cargo" viewBox="0 0 24 24">
+    <path stroke="currentColor" stroke-width="2" fill="none" d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5V14"/>
+  </symbol>
+  <symbol id="fuel" viewBox="0 0 24 24">
+    <path stroke="currentColor" stroke-width="2" fill="none" d="M9 6V3h6v3M7 6h10l2 3v10l-2 2H7l-2-2V9zM8 17h8M8 13h8M8 9h8"/>
+  </symbol>
+  <symbol id="dock" viewBox="0 0 24 24">
+    <path stroke="currentColor" stroke-width="2.25" fill="none" d="M8 21H3V7l4-4h10l4 4v14h-5M12 20V9m-5 5 5-5 5 5"/>
+  </symbol>
+  <symbol id="tether" viewBox="0 0 24 24">
+    <g stroke="currentColor" stroke-width="2.25" fill="none">
+      <circle cx="6" cy="18" r="3.5"/>
+      <circle cx="18" cy="6" r="3.5"/>
+      <path d="m9 15 6-6"/>
+    </g>
+  </symbol>
+  <symbol id="strain" viewBox="0 0 24 24">
+    <path stroke="currentColor" stroke-width="2.25" fill="none" d="M2 12h7m-3-5-4 5 4 5m16-5h-7m3-5 4 5-4 5M12 4v10m0 3v3"/>
+  </symbol>
+  <symbol id="cut" viewBox="0 0 24 24">
+    <path stroke="currentColor" stroke-width="2" fill="none" d="M8 8h8v13H8zM12 8V1M3 6l3 2M2 13l3-1m16-6-3 2m4 5-3-1M9 16h6"/>
+  </symbol>
+</svg>

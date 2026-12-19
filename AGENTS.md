@@ -17,6 +17,8 @@ scripts/accept.sh
 
 ## Architecture
 
+Use [DESIGN.md](DESIGN.md) for the approved art direction, flight instruments, icons and landing page.
+
 `index.html` hosts the page. `src/main.ts` owns rendering. Keep rules in `src/game/` with no DOM dependency. Use `tests/` for repeatable input traces.
 
 Keep a seeded sector, planar positions, velocities, mass and a bounded tether constraint in TypeScript. Three.js draws interpolated poses. Separate unbanked cargo IDs from station inventory and settle each ID once.
